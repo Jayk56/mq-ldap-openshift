@@ -1,0 +1,67 @@
+version: 1
+
+# For a new, empty database that already owns this suffix. Apply as the directory owner.
+# Provision the six named accounts separately through your site's credential process.
+# MQ publishers add their own connection factories and destinations after setup.
+dn: dc=org,dc=parent,dc=root
+objectClass: top
+objectClass: domain
+dc: org
+
+dn: ou=services,dc=org,dc=parent,dc=root
+objectClass: top
+objectClass: organizationalUnit
+ou: services
+
+dn: ou=jms,dc=org,dc=parent,dc=root
+objectClass: top
+objectClass: organizationalUnit
+ou: jms
+
+dn: ou=dev,ou=jms,dc=org,dc=parent,dc=root
+objectClass: top
+objectClass: organizationalUnit
+ou: dev
+aci: (targetattr="ou || cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "dev reader";
+  allow (read,search,compare) userdn="ldap:///uid=tomcat-dev-reader,ou=services,dc=org,dc=parent,dc=root";)
+aci: (targetattr="ou || cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "dev publisher read";
+  allow (read,search,compare) userdn="ldap:///uid=mq-dev-publisher,ou=services,dc=org,dc=parent,dc=root";)
+aci: (target="ldap:///cn=*,ou=dev,ou=jms,dc=org,dc=parent,dc=root")
+ (targetfilter="(objectClass=javaNamingReference)")
+ (targetattr="cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "dev publisher changes";
+  allow (add,write,delete) userdn="ldap:///uid=mq-dev-publisher,ou=services,dc=org,dc=parent,dc=root";)
+
+dn: ou=test,ou=jms,dc=org,dc=parent,dc=root
+objectClass: top
+objectClass: organizationalUnit
+ou: test
+aci: (targetattr="ou || cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "test reader";
+  allow (read,search,compare) userdn="ldap:///uid=tomcat-test-reader,ou=services,dc=org,dc=parent,dc=root";)
+aci: (targetattr="ou || cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "test publisher read";
+  allow (read,search,compare) userdn="ldap:///uid=mq-test-publisher,ou=services,dc=org,dc=parent,dc=root";)
+aci: (target="ldap:///cn=*,ou=test,ou=jms,dc=org,dc=parent,dc=root")
+ (targetfilter="(objectClass=javaNamingReference)")
+ (targetattr="cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "test publisher changes";
+  allow (add,write,delete) userdn="ldap:///uid=mq-test-publisher,ou=services,dc=org,dc=parent,dc=root";)
+
+dn: ou=prod,ou=jms,dc=org,dc=parent,dc=root
+objectClass: top
+objectClass: organizationalUnit
+ou: prod
+aci: (targetattr="ou || cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "prod reader";
+  allow (read,search,compare) userdn="ldap:///uid=tomcat-prod-reader,ou=services,dc=org,dc=parent,dc=root";)
+aci: (targetattr="ou || cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "prod publisher read";
+  allow (read,search,compare) userdn="ldap:///uid=mq-prod-publisher,ou=services,dc=org,dc=parent,dc=root";)
+aci: (target="ldap:///cn=*,ou=prod,ou=jms,dc=org,dc=parent,dc=root")
+ (targetfilter="(objectClass=javaNamingReference)")
+ (targetattr="cn || objectClass || javaClassName || javaClassNames || javaFactory || javaReferenceAddress")
+ (version 3.0; acl "prod publisher changes";
+  allow (add,write,delete) userdn="ldap:///uid=mq-prod-publisher,ou=services,dc=org,dc=parent,dc=root";)

@@ -5,6 +5,7 @@ This project runs 389 Directory Server on OpenShift. Tomcat reads IBM MQ queue n
 | Your role | Start here |
 | --- | --- |
 | Platform admin | [Request storage, certificates and access](docs/platform-checklist.md), then [install the directory](#set-up-the-private-deployment). |
+| Directory owner | [Set up separate dev, test, and prod branches for MQ lookups](docs/directory-administration.md). |
 | Tomcat developer | [Connect the application and look up a queue](#look-up-a-queue-in-tomcat). |
 | MQ operator | [Inspect and update names from a workstation](#manage-names-from-a-workstation). |
 
