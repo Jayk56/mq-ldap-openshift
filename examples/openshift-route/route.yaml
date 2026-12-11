@@ -1,0 +1,15 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: mq-ldap
+spec:
+  # Use the private hostname on the directory certificate.
+  host: mq-ldap.apps.example.invalid
+  to:
+    kind: Service
+    name: mq-ldap
+  port:
+    targetPort: ldaps
+  tls:
+    termination: passthrough
+    insecureEdgeTerminationPolicy: None

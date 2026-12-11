@@ -41,6 +41,8 @@ Choose one starting configuration before copying files into the **private** repo
 | AWS PrivateLink with a two-subnet internal load balancer | [AWS PrivateLink](examples/aws-privatelink/kustomization.yaml) |
 | Azure internal load balancer for a workstation and remote Tomcat | [Azure private access](examples/azure-private/kustomization.yaml) |
 
+If clients connect through the OpenShift apps router on port 443, include router access in your private work overlay. [Add the router access rule and optional passthrough Route](examples/openshift-route/README.md)
+
 ```sh
 template=examples/internal-registry    # or examples/aws-privatelink or examples/azure-private
 mkdir -p overlays/work

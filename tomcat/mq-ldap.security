@@ -1,2 +1,3 @@
 # Allow Java to turn LDAP entries into IBM MQ queues and connection factories.
-jdk.jndi.ldap.object.factoriesFilter=com.ibm.mq.jakarta.jms.MQQueueConnectionFactoryFactory;com.ibm.mq.jakarta.jms.MQQueueFactory;java.naming/com.sun.jndi.ldap.**;!*
+# Use package names so JMS30Admin can also read this file on Java 8.
+jdk.jndi.ldap.object.factoriesFilter=com.ibm.mq.jakarta.jms.MQQueueConnectionFactoryFactory;com.ibm.mq.jakarta.jms.MQQueueFactory;com.sun.jndi.ldap.**;!*
